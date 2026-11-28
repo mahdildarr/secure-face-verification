@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faceauth"
+version = "0.1.0"
+description = "Face verification with challenge-response liveness and encrypted template storage"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "opencv-python>=4.8",
+  "numpy>=1.24",
+  "cryptography>=41",
+]
+
+[project.optional-dependencies]
+eval = ["scikit-learn>=1.3", "matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+faceauth = "faceauth.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
